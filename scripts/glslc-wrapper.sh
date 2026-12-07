@@ -16,5 +16,7 @@ while [[ $# -gt 0 ]]; do
     *) args+=("$arg") ;;
   esac
 done
-exec glslangValidator "${args[@]}"
-
+printf 'glslc wrapper: glslangValidator'
+printf ' %q' "${args[@]}"
+printf '\n'
+glslangValidator "${args[@]}"
