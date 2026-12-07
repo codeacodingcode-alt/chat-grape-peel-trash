@@ -1,5 +1,6 @@
 package com.example.llama
 
+import com.chatgrapepeeltrash.offline.R
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -49,3 +50,4 @@ class MessageAdapter(
     class UserMessageViewHolder(view: View) : RecyclerView.ViewHolder(view)
     class AssistantMessageViewHolder(view: View) : RecyclerView.ViewHolder(view)
 }
+
