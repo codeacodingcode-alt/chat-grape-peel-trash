@@ -33,6 +33,13 @@ android {
                 arguments += "-DGGML_BACKEND_DL=ON"
                 arguments += "-DGGML_CPU_ALL_VARIANTS=ON"
                 arguments += "-DGGML_LLAMAFILE=OFF"
+
+                // GitHub Actions supplies this directory for llama.cpp's Vulkan build.
+                // Pass it explicitly because Gradle's CMake process does not inherit
+                // CMAKE_PREFIX_PATH reliably.
+                System.getenv("SPIRV_HEADERS_DIR")?.takeIf { it.isNotBlank() }?.let {
+                    arguments += "-DSPIRV-Headers_DIR=$it"
+                }
             }
         }
         aarMetadata {
@@ -77,3 +84,4 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
 }
+
