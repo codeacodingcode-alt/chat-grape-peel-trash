@@ -7,7 +7,7 @@ args=(-V -S comp)
 for arg in "$@"; do
   case "$arg" in
     -fshader-stage=compute) ;;
-    --target-env=vulkan1.3) args+=(--target-env vulkan1.3) ;;
+    --target-env=vulkan*) args+=(--target-env "${arg#--target-env=}") ;;
     *) args+=("$arg") ;;
   esac
 done
