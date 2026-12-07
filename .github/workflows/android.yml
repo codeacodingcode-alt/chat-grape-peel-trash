@@ -21,7 +21,7 @@ jobs:
       - name: Install Android native build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y glslc
+          sudo apt-get install -y glslang-tools
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
       - name: Fetch llama.cpp
@@ -32,6 +32,10 @@ jobs:
           bash scripts/prepare_model.sh
       - name: Assemble debug APK
         run: |
+          mkdir -p "$RUNNER_TEMP/glslc-wrapper"
+          cp scripts/glslc-wrapper.sh "$RUNNER_TEMP/glslc-wrapper/glslc"
+          chmod +x "$RUNNER_TEMP/glslc-wrapper/glslc"
+          export PATH="$RUNNER_TEMP/glslc-wrapper:$PATH"
           curl -fsSL https://services.gradle.org/distributions/gradle-8.13-bin.zip -o /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /tmp
           /tmp/gradle-8.13/bin/gradle :app:assembleDebug --no-daemon --stacktrace
