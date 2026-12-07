@@ -44,6 +44,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/glslc-wrapper/glslc"
           export PATH="$RUNNER_TEMP/glslc-wrapper:$PATH"
           export CMAKE_PREFIX_PATH="$RUNNER_TEMP/spirv-prefix${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+          export SPIRV_HEADERS_DIR="$RUNNER_TEMP/spirv-prefix/lib/cmake/SPIRV-Headers"
           curl -fsSL https://services.gradle.org/distributions/gradle-8.13-bin.zip -o /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /tmp
           /tmp/gradle-8.13/bin/gradle :app:assembleDebug --no-daemon --stacktrace
