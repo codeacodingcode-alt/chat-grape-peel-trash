@@ -75,4 +75,3 @@ interface GgufMetadataReader {
 }
 
 class InvalidFileFormatException : IOException()
-

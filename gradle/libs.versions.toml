@@ -51,4 +51,3 @@ androidx = [
     "androidx-core-ktx",
     "androidx-datastore-preferences",
 ]
-

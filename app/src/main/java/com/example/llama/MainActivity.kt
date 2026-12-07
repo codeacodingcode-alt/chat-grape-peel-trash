@@ -297,4 +297,3 @@ fun GgufMetadata.filename() = when {
         "model-${System.currentTimeMillis().toHexString()}"
     }
 }
-

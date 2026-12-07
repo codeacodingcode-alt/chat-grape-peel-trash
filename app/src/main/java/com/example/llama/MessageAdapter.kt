@@ -49,4 +49,3 @@ class MessageAdapter(
     class UserMessageViewHolder(view: View) : RecyclerView.ViewHolder(view)
     class AssistantMessageViewHolder(view: View) : RecyclerView.ViewHolder(view)
 }
-

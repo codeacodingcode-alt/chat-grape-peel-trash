@@ -588,4 +588,3 @@ internal class GgufMetadataReaderImpl(
         if (read(it) != n) throw IOException("Unexpected EOF")
     }
 }
-

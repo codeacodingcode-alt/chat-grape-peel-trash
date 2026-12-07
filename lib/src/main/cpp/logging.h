@@ -59,4 +59,3 @@ static inline void aichat_android_log_callback(enum ggml_log_level level,
     if (!ai_should_log(prio)) return;
     __android_log_write(prio, LOG_TAG, text);
 }
-

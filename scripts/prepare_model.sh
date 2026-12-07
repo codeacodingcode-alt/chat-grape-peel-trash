@@ -17,4 +17,3 @@ PY
 
 test -s "$DESTINATION"
 echo "Bundled offline model: $DESTINATION"
-

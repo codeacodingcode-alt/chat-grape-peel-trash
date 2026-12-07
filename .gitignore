@@ -1,0 +1,7 @@
+.gradle/
+build/
+**/build/
+local.properties
+third_party/
+app/src/main/assets/models/
+*.apk

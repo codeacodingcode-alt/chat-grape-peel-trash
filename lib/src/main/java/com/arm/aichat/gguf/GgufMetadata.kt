@@ -130,4 +130,3 @@ data class GgufMetadata(
         val usedCount: Int? = null,
     )
 }
-

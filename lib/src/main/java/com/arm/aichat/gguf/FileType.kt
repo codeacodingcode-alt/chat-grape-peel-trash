@@ -59,4 +59,3 @@ enum class FileType(val code: Int, val label: String) {
         fun fromCode(code: Int?): FileType = map[code] ?: UNKNOWN
     }
 }
-

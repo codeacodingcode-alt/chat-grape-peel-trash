@@ -12,4 +12,3 @@ object AiChat {
      */
     fun getInferenceEngine(context: Context) = InferenceEngineImpl.getInstance(context)
 }
-

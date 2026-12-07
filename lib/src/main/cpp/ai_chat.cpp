@@ -28,7 +28,9 @@ constexpr int   N_THREADS_MIN           = 2;
 constexpr int   N_THREADS_MAX           = 4;
 constexpr int   N_THREADS_HEADROOM      = 2;
 
-constexpr int   DEFAULT_CONTEXT_SIZE    = 8192;
+// Bound the KV cache for Galaxy S20+/Tab S7-class memory budgets.
+constexpr int   DEFAULT_CONTEXT_SIZE    = 2048;
+constexpr int   MAX_REPLY_TOKENS        = 512;
 constexpr int   OVERFLOW_HEADROOM       = 4;
 constexpr int   BATCH_SIZE              = 512;
 constexpr float DEFAULT_SAMPLER_TEMP    = 0.3f;
@@ -407,6 +409,9 @@ Java_com_arm_aichat_internal_InferenceEngineImpl_processUserPrompt(
         jstring juser_prompt,
         jint n_predict
 ) {
+    // Do not allow callers to exceed the app's response budget.
+    n_predict = std::max(1, std::min((int) n_predict, MAX_REPLY_TOKENS));
+
     // Reset short-term states
     reset_short_term_states();
 
@@ -563,4 +568,3 @@ JNIEXPORT void JNICALL
 Java_com_arm_aichat_internal_InferenceEngineImpl_shutdown(JNIEnv *, jobject /*unused*/) {
     llama_backend_free();
 }
-
