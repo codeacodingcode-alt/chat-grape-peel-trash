@@ -1,5 +1,6 @@
 package com.example.llama
 
+import com.chatgrapepeeltrash.offline.R
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
@@ -297,3 +298,4 @@ fun GgufMetadata.filename() = when {
         "model-${System.currentTimeMillis().toHexString()}"
     }
 }
+
