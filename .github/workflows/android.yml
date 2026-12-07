@@ -20,6 +20,8 @@ jobs:
           java-version: '17'
       - name: Install Android native build tools
         run: |
+          sudo apt-get update
+          sudo apt-get install -y glslc
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
       - name: Fetch llama.cpp
