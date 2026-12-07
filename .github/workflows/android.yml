@@ -23,8 +23,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y glslang-tools
           git clone --depth 1 https://github.com/KhronosGroup/SPIRV-Headers.git "$RUNNER_TEMP/SPIRV-Headers"
-          cmake -S "$RUNNER_TEMP/SPIRV-Headers" -B "$RUNNER_TEMP/spirv-build" -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/spirv-prefix"
-          cmake --install "$RUNNER_TEMP/spirv-build"
+          mkdir -p "$RUNNER_TEMP/spirv-prefix/lib/cmake/SPIRV-Headers"
+          printf '%s\n' \
+            'if (NOT TARGET SPIRV-Headers::SPIRV-Headers)' \
+            '  add_library(SPIRV-Headers::SPIRV-Headers INTERFACE IMPORTED)' \
+            "  set_target_properties(SPIRV-Headers::SPIRV-Headers PROPERTIES INTERFACE_INCLUDE_DIRECTORIES \"$RUNNER_TEMP/SPIRV-Headers/include\")" \
+            'endif()' > "$RUNNER_TEMP/spirv-prefix/lib/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
       - name: Fetch llama.cpp
